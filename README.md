@@ -108,6 +108,9 @@ All of these go under `strategy:` (i.e. `type: custom:panel-strategy` is a sibli
 | `entities.hide_in_devices` | `false` | Also skip those entities on the device pages. |
 | `areas.order` | `[]` | `area_id`s shown first, in this order, on the Home room grid. Anything not listed falls back to floor level, then name. |
 | `cameras.live_provider` | `'go2rtc'` | Passed to every discovered camera on the Kameras tab. |
+| `cameras.separate` | `false` | `true` shows one card per camera instead of one shared card with a carousel. |
+| `cameras.columns` | `2` | Cards per row when `cameras.separate` is on. |
+| `cameras.hidden_labels` | `['hidden']` | Cameras with any of these labels (on the entity or its device) are left out of the Kameras tab. |
 | `room_columns` | `3` | Room-card columns per screenful on the Home view (extra rooms page off-screen via horizontal swipe). |
 | `layout.*` | — | Sizing/spacing knobs. See [Layout](#layout) below. |
 | `navbar` | `null` | A [navbar-card](https://github.com/joseluis9595/lovelace-navbar-card) config, passed straight through onto every generated view. See below. |
@@ -315,7 +318,7 @@ This is entirely optional — plain, unstyled cards work fine too. If you reuse 
 
 - The Home view's room-grid row count is computed once from your browser's viewport height when the dashboard loads, not recalculated live — resize or rotate the screen and you'll need to reload the dashboard for the row count to adjust.
 - Only entities assigned to an area that itself belongs to a floor are considered "real rooms" (Home grid, room subviews, and — via Auto Area Device Card's own `require_floor` option — device pages). Areas with no floor (e.g. a technical/organizational area) never show up as a room. If your dashboard comes up with no rooms at all, this is the first thing to check — Settings → Areas → Floors, and make sure each area you expect to see is assigned to one (older Home Assistant installs, from before floors existed, often have areas with none set).
-- There's no built-in way to hide a single camera from the Kameras tab short of hiding or disabling it in Home Assistant's own entity settings — every non-excluded `camera.*` entity is included, with no per-camera opt-out in config.
+- Every non-excluded `camera.*` entity shows up on the Kameras tab. To leave one out, give it (or its device) the `hidden` label, or any label listed in `cameras.hidden_labels`.
 
 ## Issues
 

@@ -35,8 +35,14 @@ export const defaultConfig = {
   },
   // The Kameras view (auto-discovered camera.* entities). live_provider is
   // applied to every discovered camera the same way.
+  // separate: false = one card with a carousel covering all cameras,
+  // true = one card per camera, in a grid `columns` wide.
+  // Cameras carrying any of hidden_labels (entity or device) are left out.
   cameras: {
     live_provider: 'go2rtc',
+    separate: false,
+    columns: 2,
+    hidden_labels: ['hidden'],
   },
   // Room-card columns visible per screenful on the Home view. Row count is
   // computed separately (from window.innerHeight at generate() time);

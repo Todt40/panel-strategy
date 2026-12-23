@@ -259,8 +259,8 @@ export function buildNavbarCard(navbarConfig, extraBackButtonPaths = []) {
   };
 }
 
-// One advanced-camera-card covering every camera — its own picker/carousel
-// handles switching between them.
+// One advanced-camera-card covering every camera passed in — with more than
+// one, its own picker/carousel handles switching between them.
 export function buildCamerasCard(cameraEntityIds, liveProvider) {
   return {
     type: 'custom:advanced-camera-card',

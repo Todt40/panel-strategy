@@ -107,6 +107,7 @@ export class PanelStrategy {
       const cameraEntityIds = Object.keys(hass.states)
         .filter((entityId) => entityId.startsWith('camera.'))
         .filter((entityId) => !mods.utils.isAutoExcluded(hass, entityId))
+        .filter((entityId) => !mods.utils.hasAnyLabel(hass, entityId, config.cameras?.hidden_labels))
         .sort((a, b) => {
           const na = hass.states[a]?.attributes?.friendly_name || a;
           const nb = hass.states[b]?.attributes?.friendly_name || b;
